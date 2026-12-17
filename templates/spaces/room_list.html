@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load meethub_tags %}
+{% block title %}Meeting Rooms | MeetHub{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Meeting Rooms</h2>
+  {% if user.is_authenticated %}
+    <a href="{% url 'room-create' %}" class="btn btn-primary">+ Add Meeting Room</a>
+  {% endif %}
+</div>
+
+<form method="get" class="row g-2 mb-4 bg-white p-3 rounded shadow-sm">
+  <div class="col-md-5">
+    <select name="hub" class="form-select">
+      <option value="">All Office Hubs</option>
+      {% for h in hubs %}
+        <option value="{{ h.pk }}" {% if request.GET.hub == h.pk|stringformat:"s" %}selected{% endif %}>{{ h.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-4">
+    <input type="number" name="capacity" class="form-control" placeholder="Min capacity..." value="{{ request.GET.capacity }}">
+  </div>
+  <div class="col-md-3">
+    <button type="submit" class="btn btn-dark w-100">Filter Rooms</button>
+  </div>
+</form>
+
+<div class="row g-3">
+  {% for room in rooms %}
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        {% if room.photo %}<img src="{{ room.photo.url }}" class="card-img-top" alt="{{ room.name }}">{% endif %}
+        <div class="card-body">
+          <h5>{{ room.name }}</h5>
+          <p class="text-muted mb-1">{{ room.hub.name }} (Floor {{ room.floor }})</p>
+          <p>Seats: {{ room.capacity }} &bull; {% format_currency room.hourly_rate %}</p>
+          <a href="{% url 'room-detail' room.pk %}" class="btn btn-sm btn-primary">Details</a>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p class="text-muted">No matching meeting rooms found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

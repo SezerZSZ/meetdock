@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Maintenance Ticket Form | MeetHub{% endblock %}
+{% block content %}
+<div class="card shadow-sm mx-auto" style="max-width: 600px;">
+  <div class="card-body">
+    <h3 class="mb-3">Maintenance Ticket</h3>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-warning">Submit Ticket</button>
+      <a href="{% url 'ticket-list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

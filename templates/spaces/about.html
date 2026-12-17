@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}About | MeetHub{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h2>About MeetHub</h2>
+    <p>MeetHub streamlines corporate and co-working meeting room scheduling with live conflict checks, equipment tracking, and maintenance reporting.</p>
+    <a href="{% url 'hub-list' %}" class="btn btn-primary me-2">View Office Hubs</a>
+    <a href="{% url 'room-list' %}" class="btn btn-outline-secondary">Browse Rooms</a>
+  </div>
+</div>
+{% endblock %}

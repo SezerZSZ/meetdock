@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Register | MeetHub{% endblock %}
+{% block content %}
+<div class="card shadow-sm mx-auto" style="max-width: 500px;">
+  <div class="card-body">
+    <h3 class="mb-3">Create Your MeetHub Account</h3>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-success w-100">Register</button>
+    </form>
+    <p class="mt-3 mb-0 text-center">Already registered? <a href="{% url 'login' %}">Login</a></p>
+  </div>
+</div>
+{% endblock %}

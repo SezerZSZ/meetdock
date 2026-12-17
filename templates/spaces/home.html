@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load meethub_tags %}
+{% block title %}Home | MeetHub{% endblock %}
+{% block content %}
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm">
+  <h1 class="display-5 fw-bold">Book Smarter Workspaces with MeetHub</h1>
+  <p class="lead">Browse {{ rooms_count }} active meeting rooms across {{ hubs_count }} office hubs.</p>
+  <a href="{% url 'room-list' %}" class="btn btn-primary btn-lg me-2">Explore Rooms</a>
+  {% if user.is_authenticated %}
+    <a href="{% url 'reservation-create' %}" class="btn btn-outline-success btn-lg">Quick Book</a>
+  {% endif %}
+</div>
+
+<h4 class="mb-3">Featured Meeting Rooms</h4>
+<div class="row g-3">
+  {% for room in featured_rooms %}
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">{{ room.name }}</h5>
+          <p class="text-muted mb-1">{{ room.hub.name }} &bull; Floor {{ room.floor }}</p>
+          <p class="mb-2">Capacity: <strong>{{ room.capacity }}</strong> &bull; {% format_currency room.hourly_rate %}</p>
+          <a href="{% url 'room-detail' room.pk %}" class="btn btn-sm btn-outline-primary">View Details</a>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p class="text-muted">No active rooms yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Page Not Found | MeetHub{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+  <h1 class="display-1 fw-bold text-primary">404</h1>
+  <p class="lead">The meeting room or page you requested could not be found.</p>
+  <a href="{% url 'home' %}" class="btn btn-primary">Return Home</a>
+</div>
+{% endblock %}

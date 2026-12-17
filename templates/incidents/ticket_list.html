@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load meethub_tags %}
+{% block title %}Maintenance Tickets | MeetHub{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Maintenance Tickets</h2>
+  <a href="{% url 'ticket-create' %}" class="btn btn-warning">+ Report Issue</a>
+</div>
+<div class="list-group shadow-sm">
+  {% for t in tickets %}
+    <a href="{% url 'ticket-detail' t.pk %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+      <div>
+        <strong>{{ t.subject }}</strong> &mdash; {{ t.room.name }}<br>
+        <small class="text-muted">Reported by {{ t.reported_by.username }} &bull; {% if t.is_resolved %}Resolved{% else %}Open{% endif %}</small>
+      </div>
+      <span class="badge bg-{{ t.priority|status_badge }}">{{ t.priority }}</span>
+    </a>
+  {% empty %}
+    <div class="list-group-item text-muted">No maintenance tickets reported.</div>
+  {% endfor %}
+</div>
+{% endblock %}

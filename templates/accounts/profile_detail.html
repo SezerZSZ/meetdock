@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}My Profile | MeetHub{% endblock %}
+{% block content %}
+<div class="card shadow-sm mx-auto" style="max-width: 600px;">
+  <div class="card-body">
+    <div class="d-flex align-items-center mb-3">
+      {% if profile.avatar %}
+        <img src="{{ profile.avatar.url }}" alt="Avatar" class="rounded-circle me-3" style="width: 72px; height: 72px; object-fit: cover;">
+      {% endif %}
+      <div>
+        <h3 class="card-title mb-0">{{ profile.user.get_full_name|default:profile.user.username }}</h3>
+        <p class="text-muted mb-0">{{ profile.job_title|default:"Team Member" }} &bull; {{ profile.user.department|default:"General" }}</p>
+      </div>
+    </div>
+    <p><strong>Username:</strong> {{ profile.user.username }}</p>
+    <p><strong>Email:</strong> {{ profile.user.email }}</p>
+    <p><strong>Phone:</strong> {{ profile.phone_number|default:"Not provided" }}</p>
+    <p><strong>Bio:</strong> {{ profile.bio|default:"No bio added yet." }}</p>
+    <a href="{% url 'profile-edit' %}" class="btn btn-primary">Edit Profile</a>
+  </div>
+</div>
+{% endblock %}
+

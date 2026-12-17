@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Delete Ticket | MeetHub{% endblock %}
+{% block content %}
+<div class="card border-danger shadow-sm mx-auto" style="max-width: 500px;">
+  <div class="card-body">
+    <h4 class="text-danger">Confirm Ticket Deletion</h4>
+    <p>Are you sure you want to permanently delete ticket <strong>{{ object.subject }}</strong>?</p>
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">Yes, Delete Ticket</button>
+      <a href="{% url 'ticket-list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

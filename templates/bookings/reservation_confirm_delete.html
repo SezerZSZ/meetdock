@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Cancel Reservation | MeetHub{% endblock %}
+{% block content %}
+<div class="card border-danger shadow-sm mx-auto" style="max-width: 500px;">
+  <div class="card-body">
+    <h4 class="text-danger">Confirm Cancellation</h4>
+    <p>Are you sure you want to cancel and delete <strong>{{ object.title }}</strong> ({{ object.room.name }} on {{ object.date }})?</p>
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">Yes, Cancel Booking</button>
+      <a href="{% url 'reservation-list' %}" class="btn btn-secondary">Keep Booking</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

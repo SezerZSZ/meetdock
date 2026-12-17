@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load meethub_tags %}
+{% block title %}{{ reservation.title }} | MeetHub{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h3>{{ reservation.title }} <span class="badge bg-{{ reservation.status|status_badge }}">{{ reservation.status }}</span></h3>
+    <p><strong>Room:</strong> <a href="{% url 'room-detail' reservation.room.pk %}">{{ reservation.room.name }}</a> ({{ reservation.room.hub.name }})</p>
+    <p><strong>Date & Time:</strong> {{ reservation.date }} from {{ reservation.start_time }} to {{ reservation.end_time }} ({{ reservation.duration_hours }} hrs)</p>
+    <p><strong>Notes:</strong> {{ reservation.notes|default:"No notes" }}</p>
+    {% if user == reservation.organizer or user.is_staff %}
+      <a href="{% url 'reservation-edit' reservation.pk %}" class="btn btn-outline-primary">Edit</a>
+      <a href="{% url 'reservation-delete' reservation.pk %}" class="btn btn-outline-danger">Cancel / Delete</a>
+    {% endif %}
+    <a href="{% url 'reservation-list' %}" class="btn btn-secondary">Back to Bookings</a>
+  </div>
+</div>
+{% endblock %}

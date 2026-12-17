@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Add Office Hub | MeetHub{% endblock %}
+{% block content %}
+<div class="card shadow-sm mx-auto" style="max-width: 550px;">
+  <div class="card-body">
+    <h3>Office Hub Details</h3>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-success">Save Hub</button>
+      <a href="{% url 'hub-list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

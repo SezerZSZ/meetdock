@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load meethub_tags %}
+{% block title %}My Bookings | MeetHub{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>My Reservations</h2>
+  <a href="{% url 'reservation-create' %}" class="btn btn-primary">+ New Booking</a>
+</div>
+<div class="list-group shadow-sm">
+  {% for res in reservations %}
+    <a href="{% url 'reservation-detail' res.pk %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+      <div>
+        <strong>{{ res.title }}</strong> &mdash; {{ res.room.name }}<br>
+        <small class="text-muted">{{ res.date }} | {{ res.start_time }} - {{ res.end_time }} ({{ res.duration_hours }} hrs)</small>
+      </div>
+      <span class="badge bg-{{ res.status|status_badge }}">{{ res.status }}</span>
+    </a>
+  {% empty %}
+    <div class="list-group-item text-muted">You have no reservations yet.</div>
+  {% endfor %}
+</div>
+{% endblock %}
+
