@@ -1,11 +1,25 @@
-<footer class="bg-dark text-light py-4 mt-auto">
-  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
-    <p class="mb-1 mb-md-0">&copy; 2026 MeetHub Workspace Platform. All rights reserved.</p>
-    <div>
-      <a href="{% url 'home' %}" class="text-light text-decoration-none me-3">Home</a>
-      <a href="{% url 'room-list' %}" class="text-light text-decoration-none me-3">Rooms</a>
-      <a href="{% url 'hub-list' %}" class="text-light text-decoration-none me-3">Hubs</a>
-      <a href="{% url 'about' %}" class="text-light text-decoration-none">About</a>
+<footer class="footer-meethub py-4 mt-5">
+  <div class="container">
+    <div class="row gy-3 align-items-center">
+      <div class="col-md-5">
+        <div class="d-flex align-items-center gap-2 text-white fw-bold mb-1">
+          <span class="brand-badge">MH</span>
+          <span>MeetHub</span>
+        </div>
+        <small>Smart workspace &amp; meeting room scheduling for modern teams.</small>
+      </div>
+      <div class="col-md-4 text-md-center">
+        <small class="d-block text-uppercase fw-semibold text-white mb-1">Platform</small>
+        <div class="d-flex justify-content-md-center gap-3 small">
+          <a href="{% url 'hub-list' %}">Hubs</a>
+          <a href="{% url 'room-list' %}">Rooms</a>
+          <a href="{% url 'about' %}">About</a>
+          <a href="{% url 'api-room-list' %}">REST API</a>
+        </div>
+      </div>
+      <div class="col-md-3 text-md-end small">
+        &copy; 2026 MeetHub. All rights reserved.
+      </div>
     </div>
   </div>
 </footer>

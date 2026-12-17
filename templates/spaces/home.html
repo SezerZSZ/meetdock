@@ -2,30 +2,90 @@
 {% load meethub_tags %}
 {% block title %}Home | MeetHub{% endblock %}
 {% block content %}
-<div class="p-5 mb-4 bg-white rounded-3 shadow-sm">
-  <h1 class="display-5 fw-bold">Book Smarter Workspaces with MeetHub</h1>
-  <p class="lead">Browse {{ rooms_count }} active meeting rooms across {{ hubs_count }} office hubs.</p>
-  <a href="{% url 'room-list' %}" class="btn btn-primary btn-lg me-2">Explore Rooms</a>
-  {% if user.is_authenticated %}
-    <a href="{% url 'reservation-create' %}" class="btn btn-outline-success btn-lg">Quick Book</a>
-  {% endif %}
+<div class="hero-banner p-4 p-md-5 mb-5 shadow">
+  <div class="row align-items-center gy-4">
+    <div class="col-lg-8">
+      <span class="badge bg-primary mb-2 px-3 py-2">Workspace Scheduling Platform</span>
+      <h1 class="display-5 fw-bold mb-3">Book Smarter Workspaces with MeetHub</h1>
+      <p class="lead text-light opacity-75 mb-4">
+        Find equipped meeting rooms across your organization, prevent double-bookings automatically, and track room readiness in real time.
+      </p>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{% url 'room-list' %}" class="btn btn-primary btn-lg px-4 fw-semibold">Explore Rooms</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'reservation-create' %}" class="btn btn-light btn-lg px-4 fw-semibold">Quick Book</a>
+        {% else %}
+          <a href="{% url 'register' %}" class="btn btn-outline-light btn-lg px-4">Create Account</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="d-flex flex-column gap-3">
+        <div class="stat-pill">
+          <div class="fs-2 fw-bold">{{ rooms_count }}</div>
+          <div class="small text-light opacity-75">Active Meeting Rooms</div>
+        </div>
+        <div class="stat-pill">
+          <div class="fs-2 fw-bold">{{ hubs_count }}</div>
+          <div class="small text-light opacity-75">Connected Office Hubs</div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<h4 class="mb-3">Featured Meeting Rooms</h4>
+<div class="row g-3 mb-5">
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm p-3">
+      <div class="card-body">
+        <h5 class="fw-bold text-primary">Zero Double-Bookings</h5>
+        <p class="text-muted mb-0">Built-in time-slot conflict checks ensure two teams never reserve the same room at the same hour.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm p-3">
+      <div class="card-body">
+        <h5 class="fw-bold text-primary">Amenity &amp; Capacity Search</h5>
+        <p class="text-muted mb-0">Filter rooms by building, minimum seat capacity, and AV equipment before you book.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm p-3">
+      <div class="card-body">
+        <h5 class="fw-bold text-primary">Live Maintenance Alerts</h5>
+        <p class="text-muted mb-0">Report faulty projectors or displays directly on a room so facility teams can resolve issues fast.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="fw-bold mb-0">Featured Meeting Rooms</h4>
+  <a href="{% url 'room-list' %}" class="btn btn-sm btn-outline-primary">View All &rarr;</a>
+</div>
 <div class="row g-3">
   {% for room in featured_rooms %}
     <div class="col-md-4">
       <div class="card h-100 shadow-sm">
+        {% if room.photo %}
+          <img src="{{ room.photo.url }}" class="card-img-top" alt="{{ room.name }}">
+        {% endif %}
         <div class="card-body">
-          <h5 class="card-title">{{ room.name }}</h5>
-          <p class="text-muted mb-1">{{ room.hub.name }} &bull; Floor {{ room.floor }}</p>
-          <p class="mb-2">Capacity: <strong>{{ room.capacity }}</strong> &bull; {% format_currency room.hourly_rate %}</p>
-          <a href="{% url 'room-detail' room.pk %}" class="btn btn-sm btn-outline-primary">View Details</a>
+          <h5 class="card-title fw-bold">{{ room.name }}</h5>
+          <p class="text-muted small mb-2">{{ room.hub.name }} &bull; Floor {{ room.floor }}</p>
+          <p class="mb-3">Capacity: <strong>{{ room.capacity }}</strong> &bull; {% format_currency room.hourly_rate %}</p>
+          <a href="{% url 'room-detail' room.pk %}" class="btn btn-sm btn-primary">View Details</a>
         </div>
       </div>
     </div>
   {% empty %}
-    <p class="text-muted">No active rooms yet.</p>
+    <div class="col-12">
+      <div class="card shadow-sm p-4 text-center text-muted">
+        No active rooms yet. Log in and add your first Office Hub and Meeting Room!
+      </div>
+    </div>
   {% endfor %}
 </div>
 {% endblock %}

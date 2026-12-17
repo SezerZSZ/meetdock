@@ -5,6 +5,7 @@ from django.views.generic import ListView, DetailView, CreateView, UpdateView, D
 from spaces.mixins import OwnerOrStaffRequiredMixin
 from .forms import ReservationCreateForm, ReservationEditForm
 from .models import Reservation
+from .tasks import trigger_reservation_email
 
 class ReservationListView(LoginRequiredMixin, ListView):
     model = Reservation
@@ -27,7 +28,9 @@ class ReservationCreateView(LoginRequiredMixin, CreateView):
 
     def form_valid(self, form):
         form.instance.organizer = self.request.user
-        return super().form_valid(form)
+        response = super().form_valid(form)
+        trigger_reservation_email(self.object)
+        return response
 
 class ReservationUpdateView(OwnerOrStaffRequiredMixin, UpdateView):
     model = Reservation
